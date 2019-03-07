@@ -3,7 +3,7 @@
 While Bytom Chrome Extension exposes the [Bytom-JS-SDK](https://github.com/Bytom/Bytom-JS-SDK), there are few things to keep in mind. Below are requirements for Bytom Chrome Extension support as well as some best practices to keep in mind.
 
 - [API references](./API-reference)
-- [Initializing Dapps](./Initializing_Dapps.md)
+- [Initializing Dapps](./Initializing-Dapps)
 ## Requirements
 
 ### Http(s) - Web Server Required
