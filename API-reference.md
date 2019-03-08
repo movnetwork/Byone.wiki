@@ -52,30 +52,27 @@ bytom.advancedTransfer(
 ```
 Input and Output object format are the followings:
 ```ecmascript 6
-"inputs": [ 
     { 
         "type":"spend_utxo", 
-        "output_id":"37921eee9453d2598b6357dfeddd2cf351850f5be917bdac0d1cf208859ece06" 
-    },
+        "output_id":"utxostring" 
+    }
     { 
         "type":"spend_wallet", 
-        "asset":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", 
-        "amount":10000000000 
-    }]
-    
-"outputs": [ 
+        "asset":"assetID", 
+        "amount":amount 
+    }
     { 
         "type":"control_address", 
-        "amount":99, 
-        "asset":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680", 
-        "address":"bm1q50u3z8empm5ke0g3ngl2t3sqtr6sd7cepd3z68" 
-    },
+        "amount":amount, 
+        "asset":"assetID", 
+        "address":"address" 
+    }
     { 
         "type":"control_program", 
-        "amount":99, 
-        "asset":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680", 
-        "control_program":"bm1q50u3z8empm5ke0g3ngl2t3sqtr6sd7cepd3z68" 
-    }]
+        "amount":amount, 
+        "asset":"assetID", 
+        "control_program":"controlProgram" 
+    }
 ```
 
 Arguement can use the following format:
