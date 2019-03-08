@@ -78,7 +78,7 @@ contract FixedLimitCollect(assetDeposited: Asset,
 Calling the list-utxo api will get the `billAmount`，`billAsset` and `utxohash` from the bufferserver. 
 By comparing the `amountDeposited` and `billAmount` , will get the best matched UXTO. 
 
-##### building input
+##### Building input
 Following the contract, the input need spend_utxo type and the spend_wallet.
 
 ```ecmascript 6
@@ -103,7 +103,7 @@ input.push(spendWalletAction(amount, Constant.assetDeposited))
 
 ```
 
-#### building output
+#### Building output
 Since this is the Lock-Lock type of contract.
 
 Learning from :
