@@ -29,7 +29,7 @@ window.addEventListener('load', async function() {
 
     try {
       const bytom = new Bytom(networks, '')
-      bytom.setNetType(window.bytom.defaultAccount.net)
+      bytom.setNetType(window.bytom.net)
     } catch (err) {
       console.log(err);
     }
@@ -46,11 +46,6 @@ The user does not have the full blockchain on their machine, so data lookups can
 Bytom-Chrome-Extension store doing the account and the key management in the indexedDB. Please DO NOT delete
 the Bytom-Chrome-Extension, as it store all the keys and acount information.
 
-* `balance` 
-* `currentAccount` 
-* `listAllAccount` 
-
-
 ## Best Practices 
 
 ### Network check
@@ -59,10 +54,7 @@ When a user interacts with a dapp via Bytom-JS-SDK, they may be on the mainnet o
 
 For example:
 ```ecmascript 6
- window.bytom.request('currentAccount')
-    .then((account) => {
-        console.log(account.net);
-    })
+ window.bytom.net
 ```
 
 
@@ -72,18 +64,27 @@ Account management and the sent transaction function are managed by the Chrome-E
 
 Normal transaction calls:
 ```ecmascript 6
- window.bytom.transfer('address','amount')
+ window.bytom.send_transaction({
+   from:"",
+   to:"",
+   asset:"",
+   amount:"",
+   confirmations:1
+ }) 
 ```
 
 Advanced transaction calls:
 ```ecmascript 6
- window.bytom.advancedTransfer(account, input, output, fee, args)
+ window.bytom.send_advanced_transaction({
+   input:"",
+   output:"",
+   gas:400000,
+   args:{},
+   confirmations:1
+ }) 
    .then((resp) => {
-     if(resp.action === 'reject'){
-       console.log('User reject the request.')
-     }else if(resp.action === 'success'){
-       console.log('Transaction transferred succeed.')
-     }
+     //transaction_hash
+     console.log(resp)
  })
 ``` 
 
@@ -95,8 +96,8 @@ Since these variables reflect user intention, but do not (currently) have events
 For example, if your application only cares about the value of Bytom-Chrome-Extension's current account, you might add some code like this somewhere in your application:
 ```ecmascript 6
 let accountInterval = setInterval(async function() {
-const account = await window.bytom.request('currentAccount')
-if ( account.guid !== window.bytom.defaultAccount.guid) {
+const account = window.bytom.default_account
+if ( account.guid !==currentAccount.guid) {
       updateInterface();
 }
 }, 10000);
